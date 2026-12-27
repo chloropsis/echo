@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chloropsis</title>
+  <meta name="description" content="Short description of this site.">
+  <!-- Remove the next line when the real site goes live -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-4 -4 150 150%22%3E%3Crect x=%22-4%22 y=%22-4%22 width=%22150%22 height=%22150%22 fill=%22%23b7c6e2%22/%3E%3Cpath fill=%22%23fff%22 d=%22M79 76L122 136L113 131Z%22/%3E%3Cpath fill=%22%230f1320%22 d=%22M80 72L90 69L136 130L122 136Z%22/%3E%3Cpath fill=%22%23d4622b%22 d=%22M25 42C20 66 42 86 84 79L62 44Z%22/%3E%3Cpath fill=%22%230f1320%22 d=%22M8 32L23 25A16 16 0 0 1 53 23C70 32 84 50 88 76L76 74C60 72 50 62 47 50C41 56 30 55 25 46C23 42 22 39 22 36Z%22/%3E%3Cpath fill=%22%2326397a%22 d=%22M49 38C66 42 77 56 80 77C61 77 47 62 49 38Z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M77 53C85 58 90 66 92 77L82 78C83 69 81 61 77 53Z%22/%3E%3Ccircle fill=%22%23fff%22 cx=%2234%22 cy=%2227%22 r=%222.6%22/%3E%3Cpath fill=%22none%22 stroke=%22%23d4622b%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 d=%22M54 81L51 96M63 82L61 96%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto/index.css">
+  <style>
+    /* Change these colours to rebrand the whole page, patterns included */
+    :root {
+      --paper: #f0f3f7;
+      --ink: #0f1320;
+      --muted: #4b5468;
+      --line: #c5ccd8;
+      --gloss: #26397a;
+      --rust: #d4622b;
+      --mist: #b7c6e2;
+      --display: "Roboto Variable", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --body: var(--display);
+      --pad: clamp(20px, 4vw, 56px);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+
+    /* Header */
+    header {
+      display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between;
+      padding: 20px var(--pad);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.35rem/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+    .logo svg { width: 44px; height: 44px; }
+    nav { display: flex; gap: clamp(16px, 2.5vw, 32px); }
+    nav a { text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 85% / 0 2px no-repeat; transition: background-size .3s var(--ease); }
+    nav a:hover { background-size: 100% 2px; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: min(780px, calc(100vh - 80px)); }
+    .hero-copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; padding: 48px var(--pad) 56px; }
+    h1 { font-size: clamp(3rem, 7.2vw, 7rem); line-height: .92; letter-spacing: -.035em; }
+    .hero-copy p { max-width: 44ch; font-size: 1.2rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      font: 600 1rem/1 var(--body); padding: 17px 26px; border: 2px solid var(--ink); border-radius: 0;
+      background: transparent; color: var(--ink); text-decoration: none; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn:hover, .btn.solid { background: var(--ink); color: var(--paper); }
+    .btn.solid:hover { background: var(--gloss); border-color: var(--gloss); }
+
+    /* Geometric tiles (drawn by the script below) */
+    .tiles { display: grid; grid-template-columns: repeat(var(--cols), 1fr); overflow: hidden; background: var(--gloss); align-content: start; }
+    .tile { aspect-ratio: 1; overflow: hidden; }
+    .tile svg { display: block; width: calc(100% + 2px); height: calc(100% + 2px); margin: -1px; transition: transform .8s var(--ease); }
+    .hero .tiles { cursor: pointer; contain: size; grid-auto-rows: max-content; }
+
+    /* Work */
+    .section { padding: clamp(72px, 10vw, 136px) var(--pad) 0; }
+    h2 { font-size: clamp(2.2rem, 5vw, 4.25rem); max-width: 16ch; }
+    .work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px clamp(20px, 3vw, 40px); margin-top: 56px; }
+    .work a { text-decoration: none; display: block; }
+    .work a:nth-child(1) { grid-column: span 7; }
+    .work a:nth-child(2) { grid-column: span 5; align-self: end; }
+    .work a:nth-child(3) { grid-column: span 12; }
+    .work h3 { font-size: 1.6rem; margin: 20px 0 8px; }
+    .work p { color: var(--muted); max-width: 52ch; }
+    .work a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+    /* Services */
+    .services { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(20px, 5vw, 80px); }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; cursor: pointer; list-style: none; font: 600 clamp(1.3rem, 2.4vw, 1.8rem)/1.15 var(--display); letter-spacing: -.02em; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform .3s var(--ease); }
+    details[open] summary::after { transform: rotate(45deg); }
+    summary:hover { color: var(--gloss); }
+    details p { max-width: 56ch; padding-bottom: 28px; color: var(--muted); }
+
+    /* Contact */
+    .contact { margin-top: clamp(72px, 10vw, 136px); padding: clamp(64px, 9vw, 120px) var(--pad); background: var(--mist); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; }
+    .contact > svg { width: clamp(220px, 34vw, 480px); aspect-ratio: 1; }
+    .contact h2 { font-size: clamp(2.8rem, 8vw, 7rem); line-height: .94; max-width: 12ch; letter-spacing: -.035em; }
+    .contact a { display: inline-block; margin-top: 40px; font: 600 clamp(1.2rem, 3vw, 2rem)/1.2 var(--display); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+    .contact a:hover { text-decoration-thickness: 5px; }
+    .contact :focus-visible { outline-color: var(--ink); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--pad); background: var(--ink); color: var(--paper); font-size: .95rem; }
+
+    @media (max-width: 800px) {
+      .hero, .services { grid-template-columns: minmax(0, 1fr); }
+      .hero .tiles { order: -1; aspect-ratio: 4 / 3; }
+      .hero-copy { padding-top: 36px; }
+      .work a:nth-child(n) { grid-column: 1 / -1; }
+    }
+    @media (max-width: 460px) {
+      header { column-gap: 10px; }
+      .logo { gap: 6px; font-size: 1.2rem; }
+      .logo svg { width: 34px; height: 34px; }
+      nav { gap: 12px; font-size: .95rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bird icon, reused in the header and contact section -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bird" viewBox="4 6 136 134">
+      <path fill="#fff" d="M79 76L122 136L113 131Z"/>
+      <path fill="var(--ink)" d="M80 72L90 69L136 130L122 136Z"/>
+      <path fill="var(--rust)" d="M25 42C20 66 42 86 84 79L62 44Z"/>
+      <path fill="var(--ink)" d="M8 32L23 25A16 16 0 0 1 53 23C70 32 84 50 88 76L76 74C60 72 50 62 47 50C41 56 30 55 25 46C23 42 22 39 22 36Z"/>
+      <path fill="var(--gloss)" d="M49 38C66 42 77 56 80 77C61 77 47 62 49 38Z"/>
+      <path fill="#fff" d="M77 53C85 58 90 66 92 77L82 78C83 69 81 61 77 53Z"/>
+      <circle fill="#fff" cx="34" cy="27" r="2.6"/>
+      <path fill="none" stroke="var(--rust)" stroke-width="2.6" stroke-linecap="round" d="M54 81L51 96M63 82L61 96"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <a class="logo" href="/"><svg aria-hidden="true"><use href="#bird"/></svg>Chloropsis</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Your bold headline goes here</h1>
+        <p>One or two sentences that say what you do and who it is for. Keep it short and specific.</p>
+        <div class="actions">
+          <a class="btn solid" href="#work">See the work</a>
+          <button class="btn" type="button" id="shuffle">Shuffle the pattern</button>
+        </div>
+      </div>
+      <div class="tiles" id="hero-tiles" data-cols="4" data-rows="9" data-seed="7" aria-hidden="true"></div>
+    </div>
+
+    <section class="section" id="work">
+      <h2>Selected work</h2>
+      <div class="work">
+        <a href="#">
+          <div class="tiles" data-cols="6" data-rows="4" data-seed="21" aria-hidden="true"></div>
+          <h3>First project title</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        </a>
+        <a href="#">
+          <div class="tiles" data-cols="4" data-rows="3" data-seed="34" aria-hidden="true"></div>
+          <h3>Second project title</h3>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+        </a>
+        <a href="#">
+          <div class="tiles" data-cols="12" data-rows="3" data-seed="58" aria-hidden="true"></div>
+          <h3>Third project title</h3>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <h2>What we do</h2>
+      <div>
+        <details open>
+          <summary>First service</summary>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </details>
+        <details>
+          <summary>Second service</summary>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        </details>
+        <details>
+          <summary>Third service</summary>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <h2>Tell us what you need</h2>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+      <svg aria-hidden="true"><use href="#bird"/></svg>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Chloropsis</span>
+    <a href="#">Privacy policy</a>
+  </footer>
+
+  <script>
+    (function () {
+      var shapes = [
+        'M0 0H100A100 100 0 0 1 0 100Z',
+        'M0 0A50 50 0 0 0 100 0Z',
+        'M0 0H50A50 50 0 0 1 100 50V100H50A50 50 0 0 1 0 50Z',
+        'M0 0H100L0 100Z',
+        'M50 0A50 50 0 0 1 50 100A50 50 0 0 1 50 0Z'
+      ];
+      // [background, shape] pairs
+      var pairs = [
+        ['--gloss', '--mist'], ['--mist', '--gloss'], ['--rust', '--ink'],
+        ['--ink', '--rust'], ['--paper', '--gloss'], ['--gloss', '--paper'],
+        ['--mist', '--rust'], ['--ink', '--mist']
+      ];
+      function random(seed) {
+        return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      }
+      function turn(tile, steps) {
+        tile.angle += 90 * steps;
+        tile.firstChild.style.transform = 'rotate(' + tile.angle + 'deg)';
+      }
+      document.querySelectorAll('.tiles').forEach(function (box) {
+        var d = box.dataset, next = random(d.seed * 7919);
+        box.style.setProperty('--cols', d.cols);
+        for (var i = 0; i < d.cols * d.rows; i++) {
+          var pair = pairs[Math.floor(next() * pairs.length)];
+          var tile = document.createElement('div');
+          tile.className = 'tile';
+          tile.style.background = 'var(' + pair[0] + ')';
+          tile.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path style="fill:var(' + pair[1] + ')" d="' + shapes[Math.floor(next() * shapes.length)] + '"/></svg>';
+          tile.angle = 0;
+          turn(tile, Math.floor(next() * 4));
+          box.appendChild(tile);
+        }
+      });
+
+      var hero = document.getElementById('hero-tiles');
+      var tiles = Array.from(hero.children);
+      hero.addEventListener('click', function (e) {
+        var tile = e.target.closest('.tile');
+        if (tile) turn(tile, 1);
+      });
+      document.getElementById('shuffle').addEventListener('click', function () {
+        tiles.forEach(function (t, i) {
+          setTimeout(turn, i * 25, t, 1 + Math.floor(Math.random() * 3));
+        });
+      });
+      // Quietly turn one tile at a time
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () {
+          if (!document.hidden) turn(tiles[Math.floor(Math.random() * tiles.length)], 1);
+        }, 1800);
+      }
+    })();
+  </script>
+</body>
+</html>
